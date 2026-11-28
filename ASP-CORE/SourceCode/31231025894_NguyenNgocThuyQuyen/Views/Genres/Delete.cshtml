@@ -1,27 +1,25 @@
 @model _31231025894_NguyenNgocThuyQuyen.Models.Genre
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xoá thể loại";
 }
 
-<h1>Delete</h1>
+<div class="page-head reveal">
+    <div>
+        <span class="eyebrow">Danh mục</span>
+        <h1>Xoá thể loại</h1>
+        <p class="page-sub">Bạn có chắc muốn xoá thể loại này? Thể loại đang có phim thì không xoá được.</p>
+    </div>
+</div>
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Genre</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
+<div class="panel form-panel narrow reveal">
+    <dl class="info-grid compact">
+        <div><dt>Mã thể loại</dt><dd>@Model.ID</dd></div>
+        <div><dt>Tên thể loại</dt><dd>@Model.Name</dd></div>
     </dl>
-    
-    <form asp-action="Delete">
+    <form asp-action="Delete" class="form-actions">
         <input type="hidden" asp-for="ID" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
+        <button type="submit" class="btn btn-danger">Xoá thể loại</button>
+        <a asp-action="Index" class="btn btn-ghost">Huỷ</a>
     </form>
 </div>

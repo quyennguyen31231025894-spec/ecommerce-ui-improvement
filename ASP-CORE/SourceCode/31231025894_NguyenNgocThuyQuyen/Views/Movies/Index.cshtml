@@ -1,25 +1,125 @@
 @model IEnumerable<_31231025894_NguyenNgocThuyQuyen.Models.Movie>
 
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Trang chủ";
+    ViewData["FullBleed"] = true;
+
+    // Tìm ảnh banner ngang của phim trong wwwroot/images/banners/{ID}.jpg (hoặc .png/.webp)
+    string FindBanner(int id)
+    {
+        foreach (var ext in new[] { ".jpg", ".jpeg", ".png", ".webp" })
+        {
+            var file = System.IO.Path.Combine(Env.WebRootPath, "images", "banners", id + ext);
+            if (System.IO.File.Exists(file)) return "/images/banners/" + id + ext;
+        }
+        return null;
+    }
+
+    // Phim nổi bật: ưu tiên phim có ảnh banner, sau đó tới phim xếp hạng cao nhất
+    var ordered = Model.OrderByDescending(m => m.Rated).ThenByDescending(m => m.ID).ToList();
+    var featured = ordered.FirstOrDefault(m => FindBanner(m.ID) != null) ?? ordered.FirstOrDefault();
+    var bannerPath = featured != null ? FindBanner(featured.ID) : null;
+    var heroImg = bannerPath ?? featured?.PicturePath;
+    var genres = Model.Where(m => m.GenreObj != null).Select(m => m.GenreObj.Name).Distinct().ToList();
 }
 
-<h2>31231025894 - Nguyễn Ngọc Thuý Quyên</h2>
-
-<div class="container">
-    <div class="row grid-demo">
-        @foreach (var item in Model)
-        {
-            <div class="col-md-4 mb-4">
-                <img src="@item.PicturePath" style="width: 200px;" />
-                <p>@Html.DisplayNameFor(model => model.Title): @Html.DisplayFor(modelItem => item.Title)</p>
-                <p>@Html.DisplayNameFor(model => model.Rated): @Html.DisplayFor(modelItem => item.Rated)</p>
-                <p>@Html.DisplayNameFor(model => model.Price): @Html.DisplayFor(modelItem => item.Price)</p>
-                <p>@Html.DisplayNameFor(model => model.Summary): @Html.DisplayFor(modelItem => item.Summary)</p>
-                <p>@Html.DisplayNameFor(model => model.ReleaseDate): @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
-                <p>@Html.DisplayNameFor(model => model.Genre): @Html.DisplayFor(modelItem => item.GenreObj.Name)</p>
-                <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
-            </div>
-        }
+<div class="curtain" aria-hidden="true">
+    <span class="drape drape-left"></span>
+    <span class="drape drape-right"></span>
+    <span class="valance"></span>
+    <div class="intro-text">
+        <span class="intro-kicker">31231025894 · Nguyễn Ngọc Thuý Quyên</span>
+        <span class="intro-title">Quyên Movie Shop</span>
+        <span class="intro-sub">Cửa hàng phim trực tuyến</span>
     </div>
 </div>
+
+@if (featured != null)
+{
+    <section class="hero" style="--hero-img:url('@heroImg')">
+        <div class="hero-bg" data-parallax></div>
+        <canvas class="starfield" aria-hidden="true"></canvas>
+        <div class="hero-art @(bannerPath != null ? "wide" : "")" aria-hidden="true"><img src="@heroImg" alt="" /></div>
+        <div class="hero-shade"></div>
+        <div class="hero-spot"></div>
+        <div class="container hero-inner">
+            <div class="hero-info reveal">
+                <span class="eyebrow">Phim nổi bật</span>
+                <h1 class="hero-title">@featured.Title</h1>
+                <div class="meta">
+                    <span class="stars">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <span class="@(i <= featured.Rated ? "on" : "")">★</span>
+                        }
+                    </span>
+                    <span>@(featured.GenreObj?.Name)</span>
+                    <span>Khởi chiếu @featured.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                </div>
+                <p class="hero-summary">@featured.Summary</p>
+                <div class="hero-actions">
+                    <a class="btn btn-gold btn-lg" asp-action="AddToCart" asp-route-id="@featured.ID">Mua ngay <span class="btn-ico">▷</span></a>
+                    <a class="btn btn-text btn-lg" asp-action="Details" asp-route-id="@featured.ID">Xem chi tiết <span class="btn-ico">→</span></a>
+                </div>
+                <div class="hero-price">Giá vé <strong>@featured.Price.ToString("N0")đ</strong></div>
+            </div>
+        </div>
+        <a href="#phim" class="scroll-cue">Khám phá <span>↓</span></a>
+    </section>
+}
+
+<section id="phim" class="container movie-section">
+    <div class="section-head reveal">
+        <div>
+            <span class="eyebrow">Đang bán</span>
+            <h2 class="section-title">Tất cả phim</h2>
+        </div>
+        <span class="student-tag">31231025894 - Nguyễn Ngọc Thuý Quyên</span>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state reveal">
+            <p>Chưa có phim nào. Thêm phim đầu tiên trong trang quản lý.</p>
+            <a class="btn btn-gold" asp-action="Create">Thêm phim</a>
+        </div>
+    }
+    else
+    {
+        <div class="chips reveal">
+            <button type="button" class="chip active" data-filter="all">Tất cả</button>
+            @foreach (var g in genres)
+            {
+                <button type="button" class="chip" data-filter="@g">@g</button>
+            }
+        </div>
+
+        <div class="movie-grid">
+            @foreach (var item in Model)
+            {
+                <article class="movie-card reveal" data-genre="@(item.GenreObj?.Name)">
+                    <a class="poster" asp-action="Details" asp-route-id="@item.ID">
+                        <img src="@item.PicturePath" alt="@item.Title" loading="lazy" />
+                        <span class="badge-genre">@(item.GenreObj?.Name)</span>
+                        <div class="poster-overlay">
+                            <p>@item.Summary</p>
+                            <span class="link-more">Xem chi tiết →</span>
+                        </div>
+                    </a>
+                    <div class="card-body-cine">
+                        <h3 class="card-title-cine">@item.Title</h3>
+                        <div class="card-meta">
+                            <span class="stars-sm">★ @item.Rated</span>
+                            <span>@item.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="price">@item.Price.ToString("N0")đ</span>
+                            <a class="btn btn-gold btn-sm" asp-action="AddToCart" asp-route-id="@item.ID">Mua ngay</a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

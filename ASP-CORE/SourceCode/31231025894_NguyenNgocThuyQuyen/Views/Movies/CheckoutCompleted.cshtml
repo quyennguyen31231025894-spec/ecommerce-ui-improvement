@@ -1,6 +1,23 @@
 @{
-    ViewBag.Title = "Order Submitted";
+    ViewBag.Title = "Đặt hàng thành công";
 }
 
-<h2>Thanks!</h2>
-<p>Thanks for placing your order. We'll ship your goods as soon as possible.</p>
+<div class="done-wrap">
+    <div class="done-ticket reveal">
+        <div class="done-main">
+            <span class="eyebrow">Quyên Movie Shop</span>
+            <h1>Thanks!</h1>
+            <p class="done-text">Cảm ơn bạn đã đặt hàng. Đơn hàng đã được ghi nhận và email xác nhận đã được gửi tới hộp thư của bạn.</p>
+            <p class="text-secondary-cine small mb-0">Thanks for placing your order. We'll ship your goods as soon as possible.</p>
+        </div>
+        <div class="done-stub">
+            <span class="ticket-label">Trạng thái</span>
+            <strong>Đã xác nhận</strong>
+            <span class="ticket-label mt-2">Ngày đặt</span>
+            <strong>@DateTime.Now.ToString("dd/MM/yyyy")</strong>
+        </div>
+    </div>
+    <div class="text-center mt-4 reveal">
+        <a class="btn btn-gold" asp-action="Index">Tiếp tục xem phim</a>
+    </div>
+</div>

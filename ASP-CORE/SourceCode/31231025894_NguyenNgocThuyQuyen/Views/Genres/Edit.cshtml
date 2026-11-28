@@ -1,33 +1,29 @@
 @model _31231025894_NguyenNgocThuyQuyen.Models.Genre
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Sửa thể loại";
 }
 
-<h1>Edit</h1>
-
-<h4>Genre</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="ID" />
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+<div class="page-head reveal">
+    <div>
+        <span class="eyebrow">Danh mục</span>
+        <h1>Sửa thể loại</h1>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+<form asp-action="Edit" class="panel form-panel narrow reveal">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <input type="hidden" asp-for="ID" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Tên thể loại</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-gold">Lưu thay đổi</button>
+        <a asp-action="Index" class="btn btn-ghost">Quay lại</a>
+    </div>
+</form>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

@@ -2,42 +2,73 @@
 
 @{
     ViewBag.Title = "Giỏ hàng";
+    var soVe = Model.ChiTietHoaDons.Sum(x => x.SoLuong);
 }
 
-<h2>Your cart</h2>
-<table id="cartTable" class="table">
-    <thead>
-        <tr>
-            <th>Số lượng</th>
-            <th>Sản phẩm</th>
-            <th class="text-end">Giá</th>
-            <th class="text-end">Thành tiền</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var hoaDonChiTiet in Model.ChiTietHoaDons)
-        {
-            <tr>
-                <td class="text-center">@hoaDonChiTiet.SoLuong</td>
-                <td class="text-start">@hoaDonChiTiet.MovieObj.Title</td>
-                <td class="text-end">@hoaDonChiTiet.MovieObj.Price.ToString("N0")</td>
-                <td class="text-end">@((hoaDonChiTiet.SoLuong * hoaDonChiTiet.MovieObj.Price).ToString("N0"))</td>
-                <td>
-                    <a class="btn btn-sm btn-warning" asp-action="RemoveFromCart" asp-route-maMovies="@hoaDonChiTiet.MaMovie">Remove</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-    <tfoot>
-        <tr>
-            <td colspan="3" class="text-end">Total:</td>
-            <td class="text-end">@Model.TongTien.ToString("N0")</td>
-        </tr>
-    </tfoot>
-</table>
-
-<div class="text-center">
-    <a class="btn btn-primary" asp-action="Index">Continue shopping</a>
-    <a class="btn btn-primary" asp-action="Checkout">Checkout now</a>
+<div class="page-head reveal">
+    <div>
+        <span class="eyebrow">Giỏ hàng</span>
+        <h1>Giỏ hàng của bạn</h1>
+        <p class="page-sub">Bấm + để tăng số lượng, Xoá để bỏ phim khỏi giỏ.</p>
+    </div>
 </div>
+
+@if (!Model.ChiTietHoaDons.Any())
+{
+    <div class="empty-state reveal">
+        <p>Giỏ hàng đang trống. Chọn một bộ phim bạn thích nhé.</p>
+        <a class="btn btn-gold" asp-action="Index">Xem phim</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <table id="cartTable" class="cart-list">
+                <thead class="visually-hidden">
+                    <tr>
+                        <th>Số lượng</th>
+                        <th>Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Thành tiền</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var hoaDonChiTiet in Model.ChiTietHoaDons)
+                    {
+                        <tr class="ticket reveal">
+                            <td class="ticket-poster-cell">
+                                <img src="@hoaDonChiTiet.MovieObj.PicturePath" alt="@hoaDonChiTiet.MovieObj.Title" class="ticket-poster" />
+                            </td>
+                            <td class="ticket-info">
+                                <span class="ticket-label">Vé xem phim</span>
+                                <h3>@hoaDonChiTiet.MovieObj.Title</h3>
+                                <div class="ticket-row">Đơn giá: <strong>@hoaDonChiTiet.MovieObj.Price.ToString("N0")đ</strong></div>
+                                <div class="ticket-row qty">
+                                    Số lượng: <strong class="qty-num">@hoaDonChiTiet.SoLuong</strong>
+                                    <a asp-action="AddToCart" asp-route-id="@hoaDonChiTiet.MaMovie" class="qty-btn" title="Thêm 1 vé">+</a>
+                                </div>
+                            </td>
+                            <td class="ticket-stub">
+                                <span class="ticket-label">Thành tiền</span>
+                                <div class="stub-price">@((hoaDonChiTiet.SoLuong * hoaDonChiTiet.MovieObj.Price).ToString("N0"))đ</div>
+                                <a class="btn btn-sm btn-outline-danger" asp-action="RemoveFromCart" asp-route-maMovies="@hoaDonChiTiet.MaMovie">Xoá</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-lg-4">
+            <aside class="panel summary-box reveal" data-delay="150">
+                <h2 class="summary-title">Tóm tắt đơn hàng</h2>
+                <div class="summary-row"><span>Số phim</span><span>@Model.ChiTietHoaDons.Count</span></div>
+                <div class="summary-row"><span>Tổng số vé</span><span>@soVe</span></div>
+                <div class="summary-total"><span>Tổng tiền:</span><span>@Model.TongTien.ToString("N0")đ</span></div>
+                <a class="btn btn-gold w-100 mb-2" asp-action="Checkout">Thanh toán</a>
+                <a class="btn btn-ghost w-100" asp-action="Index">Tiếp tục mua</a>
+            </aside>
+        </div>
+    </div>
+}

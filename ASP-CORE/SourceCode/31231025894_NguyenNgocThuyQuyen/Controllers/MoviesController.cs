@@ -1,16 +1,15 @@
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using _31231025894_NguyenNgocThuyQuyen.Data;
 using _31231025894_NguyenNgocThuyQuyen.Models;
 using _31231025894_NguyenNgocThuyQuyen.Extension;
-using System.Text;
 
 namespace _31231025894_NguyenNgocThuyQuyen.Controllers
 {
     public class MoviesController : Controller
     {
-        // (a) Khai báo và hàm khởi tạo
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _env;
         private readonly IConfiguration _config;
@@ -39,11 +38,21 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
             return "/images/" + fileName;
         }
 
-        // GET: Movies
+        // GET: Movies (trang chủ cho khách)
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Movies.Include(m => m.GenreObj);
             return View(await applicationDbContext.ToListAsync());
+        }
+
+        // GET: Movies/Manage (trang quản lý phim: sửa, xoá, chi tiết)
+        public async Task<IActionResult> Manage()
+        {
+            var movies = await _context.Movies
+                .Include(m => m.GenreObj)
+                .OrderBy(m => m.ID)
+                .ToListAsync();
+            return View(movies);
         }
 
         // GET: Movies/Details/5
@@ -68,12 +77,11 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
         // GET: Movies/Create
         public IActionResult Create()
         {
-            // (b) Dropdown hiện tên thể loại
             ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name");
             return View();
         }
 
-        // (c) POST: Movies/Create
+        // POST: Movies/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Movie movie)
@@ -85,7 +93,7 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
 
                 _context.Add(movie);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Manage));
             }
             ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name", movie.GenreID);
             return View(movie);
@@ -104,12 +112,11 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
             {
                 return NotFound();
             }
-            // (b) Dropdown hiện tên thể loại
             ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name", movie.GenreID);
             return View(movie);
         }
 
-        // (d) POST: Movies/Edit/5
+        // POST: Movies/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Movie movie)
@@ -143,7 +150,7 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Manage));
             }
             ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name", movie.GenreID);
             return View(movie);
@@ -180,10 +187,10 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Manage));
         }
 
-                public ActionResult AddToCart(int id)
+        public ActionResult AddToCart(int id)
         {
             // Kiểm tra Id movie tồn tại hay không
             var movie = _context.Movies.Where(x => x.ID == id).FirstOrDefault();
@@ -214,6 +221,13 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
             return View(hoaDon);
         }
 
+        // GET: Movies/Cart (xem giỏ hàng từ biểu tượng giỏ trên menu)
+        public ActionResult Cart()
+        {
+            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+            return View("AddToCart", hoaDon);
+        }
+
         public ActionResult RemoveFromCart(int maMovies)
         {
             var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
@@ -228,7 +242,7 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
             return View("AddToCart", hoaDon);
         }
 
-                public ActionResult Checkout()
+        public ActionResult Checkout()
         {
             return View(new ShippingDetail());
         }
@@ -279,9 +293,10 @@ namespace _31231025894_NguyenNgocThuyQuyen.Controllers
             }
             return View(detail);
         }
+
         private bool MovieExists(int id)
         {
             return _context.Movies.Any(e => e.ID == id);
-            }
+        }
     }
 }

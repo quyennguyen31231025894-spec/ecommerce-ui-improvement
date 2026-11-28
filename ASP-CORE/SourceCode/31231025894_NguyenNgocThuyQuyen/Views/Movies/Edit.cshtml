@@ -1,68 +1,77 @@
 @model _31231025894_NguyenNgocThuyQuyen.Models.Movie
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Sửa phim";
 }
 
-<h1>Edit</h1>
-
-<h4>Movie</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="ID" />
-            <div class="form-group">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Summary" class="control-label"></label>
-                <input asp-for="Summary" class="form-control" />
-                <span asp-validation-for="Summary" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ReleaseDate" class="control-label"></label>
-                <input asp-for="ReleaseDate" class="form-control" />
-                <span asp-validation-for="ReleaseDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Genre" class="control-label"></label>
-                <input asp-for="Genre" class="form-control" />
-                <span asp-validation-for="Genre" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="GenreID" class="control-label"></label>
-                <select asp-for="GenreID" class="form-control" asp-items="ViewBag.GenreID"></select>
-                <span asp-validation-for="GenreID" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Price" class="control-label"></label>
-                <input asp-for="Price" class="form-control" />
-                <span asp-validation-for="Price" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Rated" class="control-label"></label>
-                <input asp-for="Rated" class="form-control" />
-                <span asp-validation-for="Rated" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PicturePath" class="control-label"></label>
-                <input asp-for="PicturePath" class="form-control" />
-                <span asp-validation-for="PicturePath" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+<div class="page-head reveal">
+    <div>
+        <span class="eyebrow">Quản lý</span>
+        <h1>Sửa phim</h1>
+        <p class="page-sub">Không chọn ảnh mới thì phim giữ nguyên ảnh poster cũ.</p>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+<form asp-action="Edit" enctype="multipart/form-data" class="panel form-panel reveal">
+    <input type="hidden" asp-for="PicturePath" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <input type="hidden" asp-for="ID" />
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Summary" class="form-label"></label>
+                <textarea asp-for="Summary" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Summary" class="text-danger small"></span>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="ReleaseDate" class="form-label"></label>
+                    <input asp-for="ReleaseDate" class="form-control" />
+                    <span asp-validation-for="ReleaseDate" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="GenreID" class="form-label">Chọn thể loại</label>
+                    <select asp-for="GenreID" class="form-select" asp-items="ViewBag.GenreID"></select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Genre" class="form-label">Mã thể loại</label>
+                    <input asp-for="Genre" class="form-control" readonly />
+                    <span asp-validation-for="Genre" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Rated" class="form-label"></label>
+                    <input asp-for="Rated" class="form-control" />
+                    <span asp-validation-for="Rated" class="text-danger small"></span>
+                </div>
+            </div>
+            <p class="form-hint">Mã thể loại tự điền theo thể loại đã chọn. Ngày phát hành phải lớn hơn ngày hôm nay, giá từ 5.000đ, xếp hạng từ 1 đến 5.</p>
+        </div>
+        <div class="col-lg-4">
+            <div class="form-group mb-3">
+                <label asp-for="PictureUpload" class="control-label form-label"></label>
+                <input asp-for="PictureUpload" type="file" class="form-control" accept="image/*" data-preview="posterPreview" />
+                <span asp-validation-for="PictureUpload" class="text-danger small"></span>
+            </div>
+            <div class="poster-preview-box has-img">
+                <img id="posterPreview" class="poster-preview" src="@Model.PicturePath" alt="Poster hiện tại" />
+            </div>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-gold">Lưu thay đổi</button>
+        <a asp-action="Manage" class="btn btn-ghost">Quay lại</a>
+    </div>
+</form>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

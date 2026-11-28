@@ -1,38 +1,77 @@
 @model _31231025894_NguyenNgocThuyQuyen.Models.ShippingDetail
+@using _31231025894_NguyenNgocThuyQuyen.Models
+@using _31231025894_NguyenNgocThuyQuyen.Extension
 
 @{
-    ViewBag.Title = "Checkout";
+    ViewBag.Title = "Thanh toán";
+    var gioHang = Context.Session.Get<HoaDon>("HoaDon");
 }
 
-<h2>Check out now</h2>
-<p>Please enter your details, and we'll ship your goods right away!</p>
+<div class="page-head reveal">
+    <div>
+        <span class="eyebrow">Thanh toán</span>
+        <h1>Thông tin nhận vé</h1>
+        <p class="page-sub">Nhập thông tin của bạn, đơn hàng sẽ được xác nhận qua email.</p>
+    </div>
+</div>
 
-<form asp-action="Checkout" method="post">
-    <div asp-validation-summary="All" class="text-danger"></div>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <form asp-action="Checkout" method="post" class="panel form-panel reveal">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Address" class="form-label"></label>
-        <input asp-for="Address" class="form-control" />
-        <span asp-validation-for="Address" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Mobile" class="form-label"></label>
-        <input asp-for="Mobile" class="form-control" />
-        <span asp-validation-for="Mobile" class="text-danger"></span>
-    </div>
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Họ và tên</label>
+                <input asp-for="Name" class="form-control" placeholder="Nguyễn Văn A" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="ban@gmail.com" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" placeholder="Số nhà, đường, quận, thành phố" />
+                <span asp-validation-for="Address" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Mobile" class="form-label">Số điện thoại</label>
+                <input asp-for="Mobile" class="form-control" placeholder="0901234567" />
+                <span asp-validation-for="Mobile" class="text-danger small"></span>
+            </div>
 
-    <button type="submit" class="btn btn-primary">Hoàn thành</button>
-</form>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-gold">Hoàn thành</button>
+                <a asp-action="Cart" class="btn btn-ghost">Quay lại giỏ hàng</a>
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-5">
+        <aside class="panel summary-box reveal" data-delay="150">
+            <h2 class="summary-title">Đơn hàng của bạn</h2>
+            @if (gioHang == null || !gioHang.ChiTietHoaDons.Any())
+            {
+                <p class="text-secondary-cine mb-0">Giỏ hàng đang trống.</p>
+            }
+            else
+            {
+                foreach (var ct in gioHang.ChiTietHoaDons)
+                {
+                    <div class="mini-item">
+                        <img src="@ct.MovieObj.PicturePath" alt="" />
+                        <div class="flex-grow-1">
+                            <div class="mini-title">@ct.MovieObj.Title</div>
+                            <div class="text-secondary-cine small">@ct.SoLuong × @ct.MovieObj.Price.ToString("N0")đ</div>
+                        </div>
+                        <div class="price">@((ct.SoLuong * ct.MovieObj.Price).ToString("N0"))đ</div>
+                    </div>
+                }
+                <div class="summary-total"><span>Tổng tiền:</span><span>@gioHang.TongTien.ToString("N0")đ</span></div>
+            }
+        </aside>
+    </div>
+</div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

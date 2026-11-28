@@ -1,24 +1,23 @@
 @model _31231025894_NguyenNgocThuyQuyen.Models.Genre
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết thể loại";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>Genre</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-    </dl>
+<div class="page-head reveal">
+    <div>
+        <span class="eyebrow">Danh mục</span>
+        <h1>Chi tiết thể loại</h1>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.ID">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="panel form-panel narrow reveal">
+    <dl class="info-grid compact">
+        <div><dt>Mã thể loại</dt><dd>@Model.ID</dd></div>
+        <div><dt>Tên thể loại</dt><dd>@Model.Name</dd></div>
+    </dl>
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-gold">Sửa</a>
+        <a asp-action="Index" class="btn btn-ghost">Quay lại</a>
+    </div>
 </div>

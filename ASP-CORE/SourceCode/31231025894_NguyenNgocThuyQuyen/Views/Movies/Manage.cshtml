@@ -1,0 +1,60 @@
+@model IEnumerable<_31231025894_NguyenNgocThuyQuyen.Models.Movie>
+
+@{
+    ViewData["Title"] = "Quản lý phim";
+}
+
+<div class="page-head reveal">
+    <div>
+        <span class="eyebrow">Quản lý</span>
+        <h1>Danh sách phim</h1>
+        <p class="page-sub">Thêm, sửa, xoá phim đang bán trên cửa hàng.</p>
+    </div>
+    <a class="btn btn-gold" asp-action="Create">+ Thêm phim</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state reveal">
+        <p>Chưa có phim nào.</p>
+        <a class="btn btn-gold" asp-action="Create">Thêm phim đầu tiên</a>
+    </div>
+}
+else
+{
+    <div class="panel reveal">
+        <div class="table-responsive">
+            <table class="table table-cine align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.PictureUpload)</th>
+                        <th>@Html.DisplayNameFor(model => model.Title)</th>
+                        <th>@Html.DisplayNameFor(model => model.Genre)</th>
+                        <th>@Html.DisplayNameFor(model => model.ReleaseDate)</th>
+                        <th class="text-end">@Html.DisplayNameFor(model => model.Price)</th>
+                        <th class="text-center">@Html.DisplayNameFor(model => model.Rated)</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><img src="@item.PicturePath" alt="@item.Title" class="thumb" /></td>
+                            <td class="fw-semibold">@item.Title</td>
+                            <td><span class="tag">@(item.GenreObj?.Name)</span></td>
+                            <td>@item.ReleaseDate.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end price">@item.Price.ToString("N0")đ</td>
+                            <td class="text-center stars-sm">★ @item.Rated</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-ghost" asp-action="Details" asp-route-id="@item.ID">Chi tiết</a>
+                                <a class="btn btn-sm btn-ghost" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.ID">Xoá</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

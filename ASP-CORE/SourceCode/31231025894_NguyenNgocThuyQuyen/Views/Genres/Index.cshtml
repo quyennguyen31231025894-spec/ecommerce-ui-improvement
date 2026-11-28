@@ -1,35 +1,29 @@
 @model IEnumerable<_31231025894_NguyenNgocThuyQuyen.Models.Genre>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Thể loại";
 }
 
-<h1>Index</h1>
+<div class="page-head reveal">
+    <div>
+        <span class="eyebrow">Danh mục</span>
+        <h1>Thể loại phim</h1>
+        <p class="page-sub">Mã thể loại dùng khi thêm phim mới.</p>
+    </div>
+    <a class="btn btn-gold" asp-action="Create">+ Thêm thể loại</a>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="genre-grid">
+    @foreach (var item in Model)
+    {
+        <div class="genre-tile reveal">
+            <span class="genre-id">Mã @item.ID</span>
+            <h2 class="genre-name">@item.Name</h2>
+            <div class="genre-actions">
+                <a asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                <a asp-action="Details" asp-route-id="@item.ID">Chi tiết</a>
+                <a asp-action="Delete" asp-route-id="@item.ID" class="text-danger-soft">Xoá</a>
+            </div>
+        </div>
+    }
+</div>
