@@ -34,6 +34,9 @@ Xây dựng một website bán phim trực tuyến đơn giản bằng ASP.NET C
 - **Giỏ hàng:** thêm phim vào giỏ, tự tăng số lượng khi mua lại, xoá phim khỏi giỏ, tính thành tiền và tổng tiền; giỏ hàng hiển thị trên thanh menu.
 - **Checkout:** nhập và kiểm tra thông tin giao hàng (tên, email, địa chỉ, số điện thoại), lưu hoá đơn, chi tiết hoá đơn và thông tin giao hàng vào CSDL, gửi email xác nhận đơn hàng.
 - **Tài khoản:** đăng ký, đăng nhập bằng ASP.NET Core Identity.
+- **Giao diện "Quyên Movie Shop":** phong cách điện ảnh nền tối, màn mở đầu kéo rèm, banner phim nổi bật có ảnh nền, lọc phim theo thể loại, hiệu ứng khi cuộn và rê chuột, hiển thị tốt trên máy tính và điện thoại.
+- **Trang Quản lý phim** (`/Movies/Manage`): bảng danh sách phim kèm các nút Chi tiết, Sửa, Xoá.
+- **Trang Giới thiệu:** thông tin sinh viên, chức năng và công nghệ sử dụng.
 
 ## 4. Cấu trúc thư mục
 
@@ -49,7 +52,7 @@ ASP-CORE/
 │       ├── Models/             Movie, Genre, HoaDon, ChiTietHoaDon, ShippingDetail
 │       ├── Validation/         CheckDateGreaterThanTodayAttribute, GenreAttribute
 │       ├── Views/              Movies, Genres, Shared...
-│       ├── wwwroot/            CSS, JS, thư viện, images
+│       ├── wwwroot/            CSS (site.css), JS (site.js), thư viện, images
 │       ├── Program.cs
 │       ├── appsettings.example.json
 │       └── 31231025894_NguyenNgocThuyQuyen.csproj
@@ -99,6 +102,7 @@ dotnet publish -c Release -o ./publish -p:SatelliteResourceLanguages=en
 Sau đó nén các file bên trong thư mục `publish` thành `publish.zip` và dùng chức năng **Upload archive** trong File manager của Somee để upload và giải nén.
 
 ## 8. Ghi chú
+- Ảnh poster và ảnh banner của phim là ảnh có bản quyền nên không đưa lên repository; khi chạy ứng dụng, ảnh poster được upload qua form Thêm/Sửa phim. Ảnh banner (không bắt buộc) đặt tại `wwwroot/images/banners/{ID phim}.jpg`.
 
 - Package `Microsoft.VisualStudio.Web.CodeGeneration.Design` đã được gỡ sau khi tạo xong các trang quản lý để giảm dung lượng bản publish. Nếu cần chạy lại lệnh scaffold thì cài lại package này.
 - Thư mục `bin`, `obj`, `publish` và file `appsettings.json` không được đưa lên repository.
